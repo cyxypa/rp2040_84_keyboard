@@ -1,0 +1,24 @@
+.program rt72_led
+.side_set 1
+
+; RT72-RGBCSH-I8W1 / 6028 built-in-IC RGB LED timing.
+; The LED data sheet gives approximately:
+;   0-code: high 0.295 us, low 0.595 us
+;   1-code: high 0.595 us, low 0.295 us
+; This program uses T1=T2=T3=3 cycles with a 10 MHz state-machine clock:
+;   T0H=0.3 us, T0L=0.6 us, T1H=0.6 us, T1L=0.3 us.
+;
+; Data is shifted MSB first. C code sends 24-bit GRB data left-aligned in a uint32_t.
+
+.define public T1 3
+.define public T2 3
+.define public T3 3
+
+.wrap_target
+bitloop:
+    out x, 1        side 0 [T3 - 1]
+    jmp !x do_zero  side 1 [T1 - 1]
+    jmp bitloop     side 1 [T2 - 1]
+do_zero:
+    nop             side 0 [T2 - 1]
+.wrap

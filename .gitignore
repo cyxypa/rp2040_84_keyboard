@@ -1,0 +1,14 @@
+build/
+.vscode/
+.agents/
+
+# CMake / build outputs
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+*.elf
+*.uf2
+*.bin
+*.hex
+*.map
